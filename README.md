@@ -11,3 +11,4 @@ A dedicated repository for archiving coding workshops, hands-on tutorials, and p
 [Week 47 Exercise - Exception](/Exercises/Exception)  
 [Week 47 Workshop - Contact App](/ContactApp)  
 [Week 47 Workshop Report](/week_47_workshop_report.md)  
+[Week 51 Workshop Report](/week_51_workshop_report.md)  
