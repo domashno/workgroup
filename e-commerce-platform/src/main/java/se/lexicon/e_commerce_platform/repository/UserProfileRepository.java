@@ -1,4 +1,14 @@
 package se.lexicon.e_commerce_platform.repository;
 
-public class UserProfileRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
+import se.lexicon.e_commerce_platform.entity.UserProfile;
+
+import java.util.List;
+
+public interface UserProfileRepository
+        extends JpaRepository<UserProfile, Long> {
+
+    List<UserProfile> findByNickname(String nickname);
+
+    List<UserProfile> findByPhoneNumberContaining(String phoneNumber);
 }
