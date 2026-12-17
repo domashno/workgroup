@@ -11,4 +11,11 @@ public interface UserProfileRepository
     List<UserProfile> findByNickname(String nickname);
 
     List<UserProfile> findByPhoneNumberContaining(String phoneNumber);
+
+    // Optional / Advanced queries
+    List<UserProfile> findByBioIsNotNull();
+
+    List<UserProfile> findByNicknameStartingWith(String prefix);
+
+    long countByPhoneNumberStartingWith(String prefix);
 }

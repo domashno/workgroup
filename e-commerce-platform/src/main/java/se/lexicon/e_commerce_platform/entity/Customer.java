@@ -41,11 +41,11 @@ public class Customer {
         this.createdAt = Instant.now();
     }
 
-    @OneToOne(optional = false)
+    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.REMOVE}, orphanRemoval = true)
     @JoinColumn(name = "address_id", nullable = false)
     private Address address;
 
-    @OneToOne(optional = false)
+    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.REMOVE}, orphanRemoval = true)
     @JoinColumn(name = "profile_id", nullable = false)
     private UserProfile profile;
 

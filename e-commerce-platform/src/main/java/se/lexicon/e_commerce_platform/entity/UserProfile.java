@@ -4,12 +4,14 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
 
 @Entity
 @Table(name = "user_profiles")
 @Getter
 @Setter
 @NoArgsConstructor
+@AllArgsConstructor
 public class UserProfile {
 
     @Id
@@ -24,6 +26,8 @@ public class UserProfile {
 
     @Column(length = 500)
     private String bio;
-
+    //Optional but good to have
+    @OneToOne(mappedBy = "profile")
+    private Customer customer;
 
 }
