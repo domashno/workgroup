@@ -16,6 +16,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "customers")
+@Builder
 public class Customer {
 
     @Id
@@ -41,12 +42,12 @@ public class Customer {
         this.createdAt = Instant.now();
     }
 
-    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.REMOVE}, orphanRemoval = true)
+    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
     @JoinColumn(name = "address_id", nullable = false)
     private Address address;
 
     @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.REMOVE}, orphanRemoval = true)
-    @JoinColumn(name = "profile_id", nullable = false)
+    @JoinColumn(name = "profile_id")
     private UserProfile profile;
 
 }

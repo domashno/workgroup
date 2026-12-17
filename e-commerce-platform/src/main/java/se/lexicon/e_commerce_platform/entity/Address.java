@@ -2,8 +2,14 @@
 package se.lexicon.e_commerce_platform.entity;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.NoArgsConstructor;
 
 @Entity
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Address {
 
     @Id
@@ -14,17 +20,6 @@ public class Address {
     private String city;
     private String postalCode;
     private String country;
-
-    public Address() {
-    }
-
-    public Address(String street, String city,
-                   String postalCode, String country) {
-        this.street = street;
-        this.city = city;
-        this.postalCode = postalCode;
-        this.country = country;
-    }
 
     public Long getId() {
         return id;
