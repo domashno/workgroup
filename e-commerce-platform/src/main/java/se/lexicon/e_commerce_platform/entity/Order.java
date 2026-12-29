@@ -22,6 +22,12 @@ public class Order {
     @Column(nullable = false)
     private Instant orderDate;
 
+    // Many orders can belong to one customer
+// Every order must have a customer
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
+    @JoinColumn(name = "customer_id", nullable = false)
+    private Customer customer;
+
     // One order contains many order items
     // Inverse side of the relationship
     @OneToMany(
@@ -74,4 +80,6 @@ public class Order {
 
         this.orderDate = Instant.now();
     }
+
+
 }
