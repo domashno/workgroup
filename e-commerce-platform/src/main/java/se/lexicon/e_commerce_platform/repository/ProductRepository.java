@@ -35,4 +35,8 @@ public interface ProductRepository  extends JpaRepository<Product, Long> {
 
     // Find products by category ID
     List<Product> findByCategory_Id(Long id);
+
+    //Check whether a product already exists in a category
+    boolean existsByNameIgnoreCaseAndCategory_Id(
+            String name, Long categoryId);
 }
