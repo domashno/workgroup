@@ -22,6 +22,12 @@ public class Order {
     @Column(nullable = false)
     private Instant orderDate;
 
+    // Current status of the order
+// Store enum as a readable string in the database
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private OrderStatus status = OrderStatus.CREATED;
+
     // Many orders can belong to one customer
 // Every order must have a customer
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
